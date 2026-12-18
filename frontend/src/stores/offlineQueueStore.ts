@@ -56,6 +56,22 @@ export interface QueuedAction {
   attempts: number;
 }
 
+const ACTION_LABELS: Record<QueuedActionType, string> = {
+  "create-trade": "Create trade",
+  deposit: "Deposit",
+  release: "Release funds",
+  dispute: "Open dispute",
+  manifest: "Update manifest",
+};
+
+/**
+ * Human-readable summary for a queued action, used by the Offline Queue
+ * Inspector instead of reading a non-existent `label` field.
+ */
+export function getQueuedActionLabel(action: Pick<QueuedAction, "type" | "endpoint">): string {
+  return ACTION_LABELS[action.type] ?? action.endpoint;
+}
+
 interface OfflineQueueState {
   queue: QueuedAction[];
   isOnline: boolean;
